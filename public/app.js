@@ -46,7 +46,7 @@ $("renderBtn").addEventListener("click",async()=>{
     else if(narrationFile)form.append("narration",narrationFile);
     if(musicFile)form.append("music",musicFile);
     const response=await fetch("/api/render",{method:"POST",body:form});
-    const result=await response.json();if(!response.ok)throw new Error(result.error||"Video rendering failed.");
+    $("video").if(!response.ok)throw new Error(result.error||"Video rendering failed.");
     $("video").src=result.url;$("download").href=result.url;$("resultTitle").textContent=result.title;$("resultNote").textContent=result.note;
     $("result").classList.remove("hidden");status("Your video is ready.");$("result").scrollIntoView({behavior:"smooth"});
   }catch(e){status(e.message);}finally{$("renderBtn").disabled=false;}
