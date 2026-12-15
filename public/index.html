@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Turn any topic into a 90-second video.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css">
+  <title>AI Topic Video Studio</title>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="mark">▶</div>
+      <div><p class="eyebrow">YOUR CREATIVE WORKSPACE</p><h1>AI Video Studio</h1></div>
+      <span class="pill">90 SEC</span>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">TOPIC → VIDEO</p>
+      <h2>Turn an idea into a video.</h2>
+      <p class="muted">Create a short video plan, find matching footage, and render a vertical MP4.</p>
+    </section>
+    <section class="panel">
+      <label for="topic">What should your video be about?</label>
+      <textarea id="topic" rows="3" placeholder="Example: 5 surprising facts about the universe"></textarea>
+      <div class="two">
+        <div><label for="language">Language</label><select id="language"><option>English</option><option>Hindi</option><option>Spanish</option><option>French</option></select></div>
+        <div><label for="style">Video style</label><select id="style"><option>Documentary</option><option>Educational</option><option>Cinematic</option><option>Facts</option><option>Storytelling</option></select></div>
+      </div>
+      <button id="scriptBtn" class="primary">Create my video plan <span>→</span></button>
+      <p class="tiny muted">About 90 seconds • Vertical 9:16 • MP4 export</p>
+    </section>
+    <section id="editor" class="panel hidden">
+      <div class="section-head"><div><p class="eyebrow">YOUR VIDEO PLAN</p><h3 id="videoTitle">Your scenes</h3></div><span class="pill">6 SCENES</span></div>
+      <p id="description" class="muted"></p>
+      <div id="scenes"></div>
+      <div class="audio-box">
+        <h4>Voice narration (optional)</h4>
+        <p class="tiny muted">Record yourself reading the script, or upload a voiceover audio file.</p>
+        <button id="recordBtn" class="secondary">Record narration</button>
+        <p id="recordStatus" class="tiny muted">No recording yet.</p>
+        <label for="narrationFile">Or upload narration</label>
+        <input id="narrationFile" type="file" accept="audio/*">
+      </div>
+      <div class="audio-box">
+        <h4>Background music (optional)</h4>
+        <p class="tiny muted">Upload music you have permission to use. It will be mixed quietly under narration.</p>
+        <input id="musicFile" type="file" accept="audio/*">
+      </div>
+      <button id="renderBtn" class="primary">Render 90-second video <span>→</span></button>
+      <p class="tiny muted">The renderer adds scene captions and can mix your recorded/uploaded narration and music. Automatic AI voice generation is not included in this free starter.</p>
+    </section>
+    <section id="result" class="panel hidden">
+      <p class="eyebrow">YOUR VIDEO IS READY</p>
+      <h3 id="resultTitle"></h3>
+      <video id="video" controls playsinline></video>
+      <a id="download" class="download" download="my-video.mp4">Download MP4</a>
+      <p id="resultNote" class="tiny muted"></p>
+    </section>
+    <div id="status" class="status" role="status"></div>
+    <footer>Built for ideas worth sharing. <span>Installable on supported phones.</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
