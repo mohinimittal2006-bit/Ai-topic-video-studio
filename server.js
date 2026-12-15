@@ -23,7 +23,7 @@ async function makeScript(topic, language, style) {
 Language: ${language}. Return ONLY valid JSON, no markdown:
 {"title":"short title","description":"one-sentence description","scenes":[{"narration":"spoken narration for this scene","visual_query":"short stock-footage search phrase","caption":"short on-screen caption"}]}
 Create exactly 6 scenes. Total narration should be about 175-205 words, natural, engaging, accurate, and suitable for a general audience.`;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${process.env.GEMINI_API_KEY}`;
   const response = await fetch(url, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.7}}) });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error?.message || "Gemini script generation failed.");
