@@ -32,16 +32,54 @@ Create exactly 6 scenes. Total narration should be about 175-205 words, natural,
   if (!Array.isArray(parsed.scenes) || parsed.scenes.length !== 6) throw new Error("The AI did not return six scenes. Please try again.");
   return parsed;
 }
+
 async function getClip(query) {
-  if (!process.env.PEXELS_API_KEY) throw new Error("Add PEXELS_API_KEY to your .env file to find video clips.");
-  const url = `https://api.pexels.com/videos/search?query=${encodeURIComponent(query)}&per_page=5&orientation=portrait`;
-  const response = await fetch(url,{headers:{Authorization:process.env.PEXELS_API_KEY}});
+  const key = process.env.PIXABAY_API_KEY;
+
+  if (!key) {
+    throw new Error("Add PIXABAY_API_KEY to environment variables");
+  }
+
+  const params = new URLSearchParams({
+    key,
+    q: String(query || "nature").slice(0, 100),
+    per_page: "10",
+    safesearch: "true"
+  });
+
+  const url = `https://pixabay.com/api/videos/?${params}`;
+
+  const response = await fetch(url, {
+    headers: { Accept: "application/json" }
+  });
+
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Pexels video search failed.");
-  const choices = (data.videos||[]).flatMap(v=>(v.video_files||[]).filter(f=>f.file_type==="video/mp4"&&f.width&&f.height).map(f=>({url:f.link,width:f.width,height:f.height})));
-  choices.sort((a,b)=>(b.height>=b.width)-(a.height>=a.width) || b.height*b.width-a.height*a.width);
-  return choices[0]||null;
+
+  if (!response.ok) {
+    throw new Error(data.error || "Pixabay video search failed");
+  }
+
+  const choices = (data.hits || []).flatMap(video => {
+    const files = video.videos || {};
+
+    return ["large", "medium", "small", "tiny"]
+      .map(size => files[size])
+      .filter(file => file && file.url)
+      .map(file => ({
+        link: file.url,
+        width: file.width,
+        height: file.height
+      }));
+  });
+
+  choices.sort((a, b) =>
+    (b.height >= b.width) - (a.height >= a.width) ||
+    (b.width * b.height) - (a.width * a.height)
+  );
+
+  return choices[0] || null;
 }
+
 function ffmpeg(args) {
   return new Promise((resolve,reject)=>execFile(ffmpegPath,args,{timeout:300000,maxBuffer:12*1024*1024},(err,stdout,stderr)=>err?reject(new Error((stderr||err.message).slice(-2200))):resolve()));
 }
