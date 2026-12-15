@@ -66,7 +66,7 @@ async function getClip(query) {
       .map(size => files[size])
       .filter(file => file && file.url)
       .map(file => ({
-        link: file.url,
+        url: file.url,
         width: file.width,
         height: file.height
       }));
